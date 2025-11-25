@@ -1,0 +1,26 @@
+[Unit]
+Description=Jenkins Agent Service
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/etc/jenkins-agent/
+
+# Start the docker container first
+ExecStartPre=/usr/bin/docker start caeba1f1f9a7
+
+# Run the Jenkins agent
+ExecStart=/usr/bin/java -jar /etc/jenkins-agent/agent.jar \
+  -url http://10.0.0.81:8080/ \
+  -secret ##################################################### \
+  -name Zenimus \
+  -webSocket \
+  -workDir "/media/jeff/JenkinsDrive/"
+
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
